@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-haviko="guest">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a5a49">
+  <meta name="theme-color" content="#094038">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="description" content="Haviko verbindet Restaurantbetrieb, Reservierungen, Tische, Bestellungen und Team in einem Arbeitsbereich.">
   <meta name="application-name" content="Haviko">
@@ -11,7 +11,7 @@
   <meta name="apple-itunes-app" content="app-id=6794772408, app-argument=https://reservierung.haviko.de/">
   <link rel="preconnect" href="https://dlapwemckfhxklytbqkk.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="//dlapwemckfhxklytbqkk.supabase.co">
-  <meta name="theme-color" content="#00866a">
+  <meta name="theme-color" content="#094038">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=7">
   <link rel="icon" type="image/png" sizes="48x48" href="./assets/favicon-48.png?v=7">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/haviko-icon-192.png?v=7">
@@ -1337,6 +1337,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/haviko-app.css?v=1">
 </head>
 <body class="gate-locked">
   <div id="haviko-dev-banner" style="display:none;position:sticky;top:0;z-index:9999;align-items:center;justify-content:center;gap:10px;padding:10px 16px;background:#ffd54a;color:#5a4300;font:800 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;">
@@ -3251,6 +3252,11 @@
       }
 
       function showLandingPage() {
+        // Ohne Restaurant-Link gibt es hier nichts zu buchen: zur Haviko-Startseite.
+        if (location.hostname.endsWith("haviko.de")) {
+          location.replace("https://haviko.de/");
+          return;
+        }
         $("landing-page").classList.remove("hidden");
         $("hero").classList.add("hidden");
         $("stepbar").classList.add("hidden");
