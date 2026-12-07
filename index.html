@@ -1436,7 +1436,7 @@
         </form>
         <div class="gate-foot">
           <p>Bitte Link und PIN nicht öffentlich weitergeben.</p>
-          <p>Support, Veröffentlichungshilfe und rechtliche Entwürfe werden erst nach der Freigabe angezeigt.</p>
+          <p>Support und Rechtstexte werden erst nach der Freigabe angezeigt.</p>
         </div>
       </div>
     </div>
@@ -2271,66 +2271,6 @@
         </p>
       </article>
 
-      <article data-legal-document="veroeffentlichung" hidden>
-        <h1>App veröffentlichen</h1>
-        <p class="legal-meta">Interne Freigabe-Checkliste · Stand 26. Juli 2026</p>
-        <div class="draft-warning">
-          Dies ist eine technische Arbeitsliste und keine Rechtsberatung. Haviko darf erst
-          öffentlich freigegeben werden, wenn keine Platzhalter, Testkonten mit echten Daten
-          oder nur simulierte Kernfunktionen mehr enthalten sind.
-        </div>
-
-        <h2>1. Anbieter und Rechtstexte</h2>
-        <ul>
-          <li>Alle gelb markierten Anbieter-, Kontakt-, Register- und Steuerangaben ergänzen.</li>
-          <li>Impressum, Datenschutz, Nutzungsbedingungen und AGB fachlich und rechtlich prüfen lassen.</li>
-          <li>Support- und Datenschutz-E-Mail dauerhaft erreichbar einrichten.</li>
-          <li>Auftragsverarbeitung, Unterauftragnehmer, Supabase-Region und Löschfristen dokumentieren.</li>
-        </ul>
-
-        <h2>2. Supabase und Sicherheit</h2>
-        <ul>
-          <li><code>schema.sql</code>, <code>cloud_state_migration.sql</code>, <code>online_booking_migration.sql</code>, <code>booking_availability_waitlist_migration.sql</code>, <code>reservation_confirmation_email_migration.sql</code> und <code>account_deletion_migration.sql</code> in der vorgesehenen Reihenfolge ausführen.</li>
-          <li>Die Edge Function für Reservierungs-E-Mails deployen und Absenderdomain, API-Key sowie öffentliche Reservierungsadresse als geschützte Secrets konfigurieren.</li>
-          <li>Row Level Security aktiviert lassen und jede Rolle mit eigenen Testkonten prüfen.</li>
-          <li>Nur den Publishable Key in App und Website verwenden. Service-Role-Schlüssel niemals ausliefern.</li>
-          <li>Backups, Wiederherstellung, Löschanfragen und Fehlerprotokollierung testen.</li>
-        </ul>
-
-        <h2>3. Website und Reservierungslinks</h2>
-        <ul>
-          <li>Domain, DNS, HTTPS, GitHub-Pages-Deployment und persönliche Restaurantlinks testen.</li>
-          <li><code>DEVELOPMENT_MODE</code> auf <code>false</code> setzen und Entwicklungs-PIN samt Hash entfernen.</li>
-          <li>Support und Rechtstexte für die echte Veröffentlichung öffentlich erreichbar machen.</li>
-          <li>Robots-Einstellung erst auf Indexierung umstellen, wenn alle Inhalte freigegeben sind.</li>
-          <li>Reservierung auf iPhone, Android, Desktop und bei langsamer Verbindung vollständig testen.</li>
-        </ul>
-
-        <h2>4. Xcode und App-Build</h2>
-        <ul>
-          <li>Bundle-ID, Team, Signierung, App-Icon, Anzeigename und Mindestversion kontrollieren.</li>
-          <li>Benötigte Capabilities wie Associated Domains und App Groups korrekt konfigurieren.</li>
-          <li>Version und Buildnummer erhöhen, Release-Konfiguration bauen und Archive validieren.</li>
-          <li>Start, Anmeldung, Onboarding, Rollen, Offlineanzeige, Reservierungen, Bestellungen, Stationen und Kontolöschung auf echten Geräten testen.</li>
-        </ul>
-
-        <h2>5. App Store Connect</h2>
-        <ul>
-          <li>App-Beschreibung, Untertitel, Kategorie „Wirtschaft“, Altersfreigabe, Keywords und Screenshots hinterlegen.</li>
-          <li>Öffentliche Datenschutz-URL und Support-URL eintragen.</li>
-          <li>App-Datenschutzangaben anhand der tatsächlich erhobenen und verknüpften Daten beantworten.</li>
-          <li>Prüfhinweise, funktionierende Review-Zugangsdaten und ein vorbereitetes Testrestaurant bereitstellen.</li>
-          <li>Export-Compliance, Inhaltsrechte und Verschlüsselungsfragen wahrheitsgemäß beantworten.</li>
-        </ul>
-
-        <h2>6. Letzter Test</h2>
-        <ul>
-          <li>TestFlight-Build mit Restaurantleitung, Service und Gerätezugang durchspielen.</li>
-          <li>Eine komplette Stoßzeit mit Reservierungen, Tischwechseln, Nachbestellungen, Küche, Druck und Schichtwechsel simulieren.</li>
-          <li>Leere Zustände, Fehlermeldungen, abgelaufene Sitzungen und Verbindungsabbrüche prüfen.</li>
-          <li>Erst nach erfolgreichem End-to-End-Test zur App-Store-Prüfung einreichen.</li>
-        </ul>
-      </article>
     </div>
   </dialog>
 
