@@ -8,7 +8,7 @@
   }).then(function (r) { return r.ok ? r.json() : null; }).then(function (status) {
     if (!status || !status.development_banner_enabled) return;
     var banner = document.getElementById("haviko-dev-banner");
-    document.getElementById("haviko-dev-banner-text").textContent = status.development_banner_message || "Haviko ist aktuell noch in der Entwicklung.";
+    document.getElementById("haviko-dev-banner-text").textContent = status.development_banner_message || "haviko. ist aktuell noch in der Entwicklung.";
     banner.style.display = "flex";
     document.getElementById("haviko-dev-banner-dismiss").addEventListener("click", function () {
       banner.style.display = "none";

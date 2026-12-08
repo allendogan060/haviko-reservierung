@@ -1,6 +1,6 @@
 {
-  "name": "Haviko",
-  "short_name": "Haviko",
+  "name": "haviko.",
+  "short_name": "haviko.",
   "description": "Restaurantbetrieb, Reservierungen, Tische, Bestellungen und Team an einem Ort.",
   "start_url": "./",
   "scope": "./",

@@ -37,16 +37,16 @@
   const requestedLegalDocument = window.location.hash.slice(1);
   const hasPublicRoute = Boolean(publicID || cancellationToken || reviewCode || receiptToken || tableID);
   document.title = tableID
-    ? "Speisekarte - Haviko"
+    ? "Speisekarte - haviko."
     : receiptToken
-    ? "Digitale Rechnung - Haviko"
+    ? "Digitale Rechnung - haviko."
     : reviewCode
-      ? "Bewertung - Haviko"
+      ? "Bewertung - haviko."
       : cancellationToken
-        ? "Reservierung verwalten - Haviko"
+        ? "Reservierung verwalten - haviko."
         : publicID
-          ? "Tisch reservieren - Haviko"
-          : "Haviko | Restaurantsoftware";
+          ? "Tisch reservieren - haviko."
+          : "haviko. | Restaurantsoftware";
   let siteStarted = false;
   let previewUnlocked = false;
 
