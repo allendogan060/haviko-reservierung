@@ -3,9 +3,6 @@
 
   const SUPABASE_URL = "https://dlapwemckfhxklytbqkk.supabase.co";
   const SUPABASE_KEY = "sb_publishable_VeeQLARNn-sULZ4snvp3HA_Hd78H5RN";
-  const DEVELOPMENT_MODE = false;
-  const DEVELOPMENT_PIN_HASH =
-    "763f0a51a8e57db6ca611f045f3c5acc85075b79cedebf010f0d2277fb966c3e";
   const params = new URLSearchParams(window.location.search);
   // Profildaten aus dem Gästeportal kommen im URL-Anker (#guest=...), der nie an einen Server oder im Referrer
   // übertragen wird. Alte Links mit Query-Parametern funktionieren weiter. Beides wird sofort aus der Adresse entfernt (A-14).
@@ -47,8 +44,6 @@
         : publicID
           ? "Tisch reservieren - haviko."
           : "haviko. | Restaurantsoftware";
-  let siteStarted = false;
-  let previewUnlocked = false;
 
   const prefillGuests = Number(new URLSearchParams(location.search).get("guests"));
   const prefillArea = new URLSearchParams(location.search).get("area") || "";
@@ -83,44 +78,9 @@
       .replaceAll("'", "&#039;");
   }
 
-  async function sha256(value) {
-    const bytes = new TextEncoder().encode(value);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return [...new Uint8Array(digest)]
-      .map((byte) => byte.toString(16).padStart(2, "0"))
-      .join("");
-  }
-
-  function openDevelopmentPreview() {
-    previewUnlocked = true;
-    $("development-gate").classList.add("hidden");
-    $("site-content").removeAttribute("inert");
-    $("site-content").removeAttribute("aria-hidden");
-    document.body.classList.remove("gate-locked");
-    if (!siteStarted) {
-      siteStarted = true;
-      start();
-    }
+  function openSite() {
+    start();
     if (requestedLegalDocument) openLegal(requestedLegalDocument, false);
-  }
-
-  async function submitDevelopmentPIN(event) {
-    event.preventDefault();
-    const input = $("development-pin");
-    const button = $("gate-submit");
-    button.disabled = true;
-    $("gate-error").classList.add("hidden");
-
-    if (await sha256(input.value.trim()) === DEVELOPMENT_PIN_HASH) {
-      openDevelopmentPreview();
-      return;
-    }
-
-    input.value = "";
-    input.setAttribute("aria-invalid", "true");
-    $("gate-error").classList.remove("hidden");
-    button.disabled = false;
-    input.focus();
   }
 
   function showFatal(message, title = "Reservierung nicht verfügbar") {
@@ -947,12 +907,6 @@
       window.location.assign(EXTERNAL_LEGAL_PAGES[documentName]);
       return;
     }
-    if (
-      DEVELOPMENT_MODE &&
-      !previewUnlocked
-    ) {
-      return;
-    }
     const article = document.querySelector(`[data-legal-document="${documentName}"]`);
     if (!article) return;
     for (const article of document.querySelectorAll("[data-legal-document]")) {
@@ -986,15 +940,8 @@
   }
 
   function showLandingPage() {
-    // Ohne Restaurant-Link gibt es hier nichts zu buchen: zur Haviko-Startseite.
-    if (location.hostname.endsWith("haviko.de")) {
-      location.replace("https://haviko.de/");
-      return;
-    }
-    $("landing-page").classList.remove("hidden");
-    $("hero").classList.add("hidden");
-    $("stepbar").classList.add("hidden");
-    $("booking-main").classList.add("hidden");
+    // Ohne Restaurant-Link gibt es hier nichts zu buchen: zur Gastro-Seite von haviko.
+    location.replace("https://haviko.de/gastro/");
   }
 
   async function start() {
@@ -1168,7 +1115,6 @@
       ? `${window.location.pathname}?r=${encodeURIComponent(publicID)}`
       : window.location.pathname;
   });
-  $("gate-form").addEventListener("submit", submitDevelopmentPIN);
   $("close-legal").addEventListener("click", closeLegal);
   $("legal-dialog").addEventListener("click", (event) => {
     if (event.target === $("legal-dialog")) closeLegal();
@@ -1187,11 +1133,6 @@
   }
 
   updateOnlineStatus();
-
-  const hasSharedPreviewAccess = document.cookie
-    .split(";")
-    .map((value) => value.trim())
-    .some((value) => value === "haviko_preview_access=granted");
 
   if (guestPrefill) {
     const prefillValue = (key) => String(guestPrefill[key] ?? "").slice(0, 200);
@@ -1220,12 +1161,6 @@
     }
   }
 
-  if (!DEVELOPMENT_MODE || hasSharedPreviewAccess) {
-    openDevelopmentPreview();
-  } else {
-    window.location.replace(
-      `https://autorisieren.haviko.de/?next=${encodeURIComponent(window.location.href)}`
-    );
-  }
+  openSite();
 })();
 

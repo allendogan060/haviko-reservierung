@@ -1377,7 +1377,7 @@
     .landing-hero-actions .secondary-link { background: rgba(255,255,255,.14) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.35) !important; box-shadow: none; }
   </style>
 </head>
-<body class="gate-locked">
+<body>
   <div id="haviko-dev-banner" style="display:none;position:sticky;top:0;z-index:9999;align-items:center;justify-content:center;gap:10px;padding:10px 16px;background:#ffd54a;color:#5a4300;font:800 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;">
     <span id="haviko-dev-banner-text"></span>
     <a href="https://status.haviko.de/" style="color:#5a4300;text-decoration:underline;">Status &rsaquo;</a>
@@ -1388,100 +1388,7 @@
     Offline – neue Reservierungen können erst wieder online gesendet werden.
   </div>
 
-  <section class="development-gate" id="development-gate" aria-labelledby="gate-title">
-    <div class="gate-panel">
-      <div class="gate-accent"></div>
-      <div class="gate-content">
-        <div class="servora-wordmark">
-          <img class="servora-mark" src="./assets/haviko-app-icon.png" alt="">
-          <span>haviko.</span>
-        </div>
-        <p class="gate-badge">Nicht öffentlich</p>
-        <h1 id="gate-title">Entwicklungsvorschau</h1>
-        <p class="gate-copy">
-          Diese Website ist noch nicht veröffentlicht. Der Zugang ist ausschließlich für
-          autorisierte Funktions- und Darstellungstests vorgesehen.
-        </p>
-        <form class="gate-form" id="gate-form">
-          <label for="development-pin">Zugangs-PIN</label>
-          <input
-            id="development-pin"
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="8"
-            autocomplete="off"
-            required
-            aria-describedby="gate-error"
-          >
-          <div class="notice error hidden" id="gate-error" role="alert">
-            Der eingegebene PIN ist nicht korrekt.
-          </div>
-          <button class="primary" type="submit" id="gate-submit">Vorschau öffnen</button>
-        </form>
-        <div class="gate-foot">
-          <p>Bitte Link und PIN nicht öffentlich weitergeben.</p>
-          <p>Support und Rechtstexte werden erst nach der Freigabe angezeigt.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div id="site-content" inert aria-hidden="true">
-    <section class="landing-page hidden" id="landing-page">
-      <nav class="landing-navigation" aria-label="haviko.">
-        <div class="landing-navigation-inner">
-          <a class="servora-wordmark" href="./" aria-label="haviko.-Startseite">
-            <img class="servora-mark" src="./assets/haviko-app-icon.png" alt="">
-            <span>haviko.</span>
-          </a>
-          <div class="landing-actions">
-            <a class="landing-login" href="https://id.haviko.de/?from=business">Anmelden</a>
-            <a class="landing-register" href="https://id.haviko.de/?from=business&amp;mode=register">Restaurant erstellen</a>
-          </div>
-        </div>
-      </nav>
-
-      <section class="landing-hero">
-        <div class="landing-hero-inner">
-          <p class="landing-kicker">Restaurantbetrieb in einem System</p>
-          <h1>Mehr Überblick. Weniger Umwege.</h1>
-          <p class="landing-lead">
-            haviko. verbindet Reservierungen, Tische, Bestellungen, Küche, Schichten
-            und Auswertungen in einem gemeinsamen Arbeitsbereich.
-          </p>
-          <div class="landing-hero-actions">
-            <a class="primary-link" href="https://id.haviko.de/?from=business">Bei haviko. anmelden</a>
-            <a class="secondary-link" href="https://id.haviko.de/?from=business&amp;mode=register">Restaurant erstellen</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-features">
-        <div class="landing-features-inner">
-          <p class="landing-kicker">haviko. im Betrieb</p>
-          <h2>Vom ersten Gast bis zum Tagesabschluss.</h2>
-          <div class="landing-feature-grid">
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">1</span>
-              <h3>Reservierungen und Tische</h3>
-              <p>Plane Besuche, platziere Gäste und behalte Bereiche und Auslastung im Blick.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">2</span>
-              <h3>Bestellung und Küche</h3>
-              <p>Bestellungen laufen von Service und Theke direkt an die richtige Station.</p>
-            </article>
-            <article class="landing-feature">
-              <span class="landing-feature-mark" aria-hidden="true">3</span>
-              <h3>Team und Betrieb</h3>
-              <p>Schichten, Rollen und betriebliche Kennzahlen bleiben zentral organisiert.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </section>
-
+  <div id="site-content">
     <header class="hero" id="hero">
       <div class="hero-inner">
         <img class="restaurant-logo hidden" id="logo" alt="">
@@ -1839,6 +1746,7 @@
         <div class="footer-links">
           <a href="https://haviko.de/datenschutz/">Datenschutz</a>
           <a href="https://haviko.de/impressum/">Impressum</a>
+          <a href="https://haviko.de/nutzungsbedingungen/">Nutzungsbedingungen</a>
           <a href="https://support.haviko.de/">Support</a>
         </div>
       </div>
@@ -1903,6 +1811,6 @@
     </div>
   </dialog>
 
-  <script src="./reservierung.js?v=1"></script>
+  <script src="./reservierung.js?v=2"></script>
 </body>
 </html>
