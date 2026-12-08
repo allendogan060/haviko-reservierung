@@ -1146,11 +1146,13 @@
       font-size: 13px;
     }
 
-    .footer-links button {
+    .footer-links button,
+    .footer-links a {
       color: var(--muted);
     }
 
-    .footer-links button:hover {
+    .footer-links button:hover,
+    .footer-links a:hover {
       color: var(--forest-deep);
     }
 
@@ -1371,6 +1373,7 @@
     .secondary, .quiet { border-radius: 999px; }
     .summary-head { background: linear-gradient(135deg, #0d7a62, #094038); color: #fff; }
     .summary-head p { color: rgba(255,255,255,.8); }
+    .landing-hero-actions .secondary-link { background: rgba(255,255,255,.14) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.35) !important; box-shadow: none; }
   </style>
 </head>
 <body class="gate-locked">
@@ -1852,9 +1855,9 @@
       <div class="footer-inner">
         <span class="footer-brand"><strong>Haviko</strong> Reservierungen</span>
         <div class="footer-links">
-          <button type="button" data-legal="datenschutz">Datenschutz</button>
-          <button type="button" data-legal="impressum">Impressum</button>
-          <button type="button" data-legal="support">Support</button>
+          <a href="https://haviko.de/datenschutz/">Datenschutz</a>
+          <a href="https://haviko.de/impressum/">Impressum</a>
+          <a href="https://support.haviko.de/">Support</a>
         </div>
       </div>
     </footer>
@@ -1866,137 +1869,9 @@
       <button class="icon-button" type="button" id="close-legal" aria-label="Schließen">×</button>
     </div>
     <div class="legal-content">
-      <article data-legal-document="impressum">
-        <h1>Impressum</h1>
-        <p class="legal-meta">Anbieterkennzeichnung nach § 5 DDG · Entwurfsstand 26. Juli 2026</p>
-        <div class="draft-warning">
-          Entwurf für die Veröffentlichung. Alle gelb markierten Angaben müssen vor der
-          öffentlichen Freigabe durch die tatsächlichen Anbieterdaten ersetzt und rechtlich geprüft werden.
-        </div>
-        <h2>Anbieter von Haviko</h2>
-        <p>
-          <span class="placeholder">[VOLLSTÄNDIGER NAME / FIRMA]</span><br>
-          <span class="placeholder">[RECHTSFORM, FALLS VORHANDEN]</span><br>
-          <span class="placeholder">[STRASSE UND HAUSNUMMER]</span><br>
-          <span class="placeholder">[PLZ UND ORT]</span><br>
-          Deutschland
-        </p>
-        <h2>Kontakt</h2>
-        <p>
-          E-Mail: <span class="placeholder">[KONTAKT-E-MAIL]</span><br>
-          Telefon: <span class="placeholder">[TELEFONNUMMER]</span>
-        </p>
-        <h2>Vertretung und Register</h2>
-        <p>
-          Vertretungsberechtigt:
-          <span class="placeholder">[VERTRETUNGSBERECHTIGTE PERSON, FALLS ERFORDERLICH]</span><br>
-          Registergericht und Registernummer:
-          <span class="placeholder">[REGISTERANGABEN ODER „NICHT EINGETRAGEN“]</span><br>
-          Umsatzsteuer-Identifikationsnummer:
-          <span class="placeholder">[UST-ID ODER „NICHT VORHANDEN“]</span>
-        </p>
-        <h2>Verbraucherstreitbeilegung</h2>
-        <p>
-          <span class="placeholder">[ANGABE NACH § 36 VSBG: TEILNAHMEBEREITSCHAFT,
-          VERPFLICHTUNG ODER ZUTREFFENDE AUSNAHME]</span>
-        </p>
-        <h2>Inhaltlich verantwortlich</h2>
-        <p><span class="placeholder">[NAME UND ANSCHRIFT, FALLS ERFORDERLICH]</span></p>
-      </article>
-
-      <article data-legal-document="datenschutz" hidden>
-        <h1>Datenschutzerklärung</h1>
-        <p class="legal-meta">Für Haviko App und Website · Entwurfsstand 26. Juli 2026</p>
-        <div class="draft-warning">
-          Dieser Text bildet den aktuellen technischen Stand ab, ist aber keine Rechtsberatung.
-          Anbieter, Projektregion, Aufbewahrungsfristen und Kontaktwege müssen vor Veröffentlichung ergänzt werden.
-        </div>
-        <h2>1. Verantwortlicher</h2>
-        <p>
-          <span class="placeholder">[VOLLSTÄNDIGER NAME / FIRMA]</span>,
-          <span class="placeholder">[ANSCHRIFT]</span>,
-          E-Mail <span class="placeholder">[DATENSCHUTZ-E-MAIL]</span>.
-        </p>
-        <h2>2. Verhältnis zu Restaurants</h2>
-        <p>
-          Haviko ist eine Organisationsplattform für Restaurants. Für Mitarbeiter-, Betriebs-
-          und Reservierungsdaten ist grundsätzlich das Restaurant verantwortlich, das Haviko
-          einsetzt und über Zwecke sowie Mittel der Verarbeitung entscheidet. Soweit Haviko
-          Daten ausschließlich im Auftrag eines Restaurants verarbeitet, erfolgt dies als
-          Auftragsverarbeiter auf Grundlage einer Vereinbarung nach Art. 28 DSGVO.
-        </p>
-        <h2>3. Verarbeitete Daten</h2>
-        <ul>
-          <li>Kontodaten: Name, Benutzername, Telefonnummer, Restaurantkennung, Rolle und technische Benutzer-ID.</li>
-          <li>Restaurantdaten: Name, Anschrift, Kontaktdaten, Bereiche, Tische, Produkte, Preise, Stationen und Einstellungen.</li>
-          <li>Betriebsdaten: Bestellungen, Küchenbons, Reservierungen, Schichten, Abwesenheiten und Statusänderungen.</li>
-          <li>Gastdaten: Name, E-Mail-Adresse, Telefonnummer, Anschrift, Reservierungszeit, Personenanzahl und Hinweise.</li>
-          <li>Freiwillige sensible Angaben: insbesondere Allergie-, Barrierefreiheits- oder krankheitsbezogene Angaben.</li>
-          <li>Medien: freiwillig ausgewählte Restaurantlogos, Titelbilder und QR-Codes.</li>
-          <li>Technische Daten: IP-Adresse, Zeitstempel, Geräte- und Verbindungsinformationen sowie notwendige Sicherheitsprotokolle.</li>
-        </ul>
-        <h2>4. Zwecke und Rechtsgrundlagen</h2>
-        <p>
-          Die Verarbeitung dient der Kontoverwaltung, Bereitstellung der App, Restaurantorganisation,
-          Reservierungsbearbeitung, Synchronisation, Sicherheit, Fehlerbehebung und Erfüllung gesetzlicher
-          Pflichten. Je nach Beziehung beruht sie insbesondere auf Art. 6 Abs. 1 Buchst. b, c oder f DSGVO.
-          Freiwillige besondere Kategorien personenbezogener Daten werden nur auf Grundlage einer
-          ausdrücklichen Einwilligung nach Art. 9 Abs. 2 Buchst. a DSGVO verarbeitet.
-        </p>
-        <h2>5. Empfänger und Dienstleister</h2>
-        <p>
-          Für Backend, Authentifizierung und Datenbank wird Supabase eingesetzt. Für den KI-Chat
-          „Haviki" wird der Anbieter Groq eingesetzt, an den die im Chat eingegebenen Nachrichten
-          zur Beantwortung übermittelt werden; Chatverläufe werden ausschließlich lokal auf dem
-          Gerät gespeichert. Für den Versand von E-Mails (z. B. Zurücksetzen des Passworts,
-          Buchungsbestätigungen) wird der Anbieter Resend eingesetzt. Die öffentliche
-          Reservierungsseite wird derzeit über GitHub Pages ausgeliefert. Apple verarbeitet Daten
-          im Rahmen von App Store, Installation und optionalen Systemdiensten eigenverantwortlich.
-          Projektregion und konkrete Vertragsdaten:
-          <span class="placeholder">[SUPABASE-REGION UND VERTRAGSDATEN ERGÄNZEN]</span>.
-        </p>
-        <h2>6. Drittlandübermittlungen</h2>
-        <p>
-          Eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums erfolgt nur, soweit hierfür
-          eine zulässige Grundlage und angemessene Garantien bestehen. Die tatsächlich eingesetzten
-          Regionen, Unterauftragnehmer und Garantien werden vor Veröffentlichung abschließend dokumentiert.
-        </p>
-        <h2>7. Speicherdauer und Löschung</h2>
-        <p>
-          Daten werden nur so lange gespeichert, wie sie für den jeweiligen Zweck, gesetzliche
-          Aufbewahrungspflichten oder die Bearbeitung von Ansprüchen erforderlich sind.
-          Vorgesehene Fristen: Reservierungsdaten
-          <span class="placeholder">[FRIST]</span>, Kontodaten bis zur Kontolöschung,
-          Sicherheitsprotokolle <span class="placeholder">[FRIST]</span>.
-          Löschanfragen können innerhalb der App oder über
-          <span class="placeholder">[DATENSCHUTZ-E-MAIL]</span> gestellt werden.
-        </p>
-        <h2>8. Rechte betroffener Personen</h2>
-        <p>
-          Betroffene Personen können nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung,
-          Einschränkung, Datenübertragbarkeit und Widerspruch verlangen sowie erteilte
-          Einwilligungen mit Wirkung für die Zukunft widerrufen. Außerdem besteht ein
-          Beschwerderecht bei einer Datenschutzaufsichtsbehörde.
-        </p>
-        <h2>9. Website-Speicher und Cookies</h2>
-        <p>
-          Die Reservierungsseite setzt derzeit keine Werbe- oder Analyse-Cookies ein.
-          Während der nicht öffentlichen Entwicklungsvorschau wird ausschließlich ein
-          technisch notwendiger Sitzungswert im Session Storage gespeichert, damit die PIN
-          nicht bei jedem Seitenwechsel erneut eingegeben werden muss. Dieser Wert wird beim
-          Schließen der Browsersitzung entfernt.
-        </p>
-        <h2>10. Sicherheit und Änderungen</h2>
-        <p>
-          Haviko verwendet rollenbasierte Zugriffe, verschlüsselte Übertragung und
-          serverseitige Zugriffskontrollen. Kein Verfahren kann absolute Sicherheit garantieren.
-          Diese Erklärung wird angepasst, wenn sich Funktionen, Dienstleister oder Rechtslage ändern.
-        </p>
-      </article>
-
       <article data-legal-document="reservierungsdatenschutz" hidden>
         <h1>Datenschutzhinweise zur Reservierung</h1>
-        <p class="legal-meta">Informationen für Restaurantgäste · Entwurfsstand 26. Juli 2026</p>
+        <p class="legal-meta">Informationen für Restaurantgäste</p>
         <h2>Verantwortliches Restaurant</h2>
         <p id="booking-controller">
           Das im Reservierungskopf genannte Restaurant ist für die Bearbeitung deiner
@@ -2038,236 +1913,8 @@
         <h2>Deine Rechte</h2>
         <p>
           Für Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch oder Widerruf wende
-          dich direkt an das Restaurant. Ergänzend erreichst du den Haviko-Datenschutzkontakt
-          unter <span class="placeholder">[DATENSCHUTZ-E-MAIL]</span>.
-        </p>
-      </article>
-
-      <article data-legal-document="nutzungsbedingungen" hidden>
-        <h1>Nutzungsbedingungen</h1>
-        <p class="legal-meta">Haviko App und Online-Reservierung · Entwurfsstand 26. Juli 2026</p>
-        <div class="draft-warning">
-          Vor Veröffentlichung Anbieter, Supportkontakt, Leistungsumfang und Kündigungsprozess final abstimmen.
-        </div>
-        <h2>1. Geltungsbereich</h2>
-        <p>
-          Diese Bedingungen regeln die Nutzung von Haviko durch Restaurantleitungen,
-          Beschäftigte, Gerätezugänge und Gäste der Online-Reservierung. Für entgeltliche
-          Verträge mit Restaurants gelten ergänzend die AGB.
-        </p>
-        <h2>2. Konten und Zugänge</h2>
-        <p>
-          Zugangsdaten sind geheim zu halten und dürfen nur berechtigten Personen oder
-          ausdrücklich eingerichteten Stationsgeräten überlassen werden. Restaurantleitungen
-          verwalten Rollen und tragen die Verantwortung für die Aktualität ihrer Teamzugänge.
-        </p>
-        <h2>3. Zulässige Nutzung</h2>
-        <p>
-          Haviko darf ausschließlich zur rechtmäßigen Restaurantorganisation genutzt werden.
-          Unzulässig sind insbesondere das Umgehen von Berechtigungen, automatisierte Angriffe,
-          das Einstellen rechtswidriger Inhalte, die Verarbeitung von Daten ohne Rechtsgrundlage
-          und die Störung des Dienstes.
-        </p>
-        <h2>4. Verantwortung des Restaurants</h2>
-        <p>
-          Das Restaurant ist für Produkt-, Preis-, Steuer-, Allergen-, Mitarbeiter- und
-          Reservierungsangaben sowie erforderliche Informationen gegenüber Gästen und
-          Beschäftigten verantwortlich. Haviko ersetzt keine Steuer-, Rechts-, Hygiene-,
-          Arbeitsschutz- oder Allergenberatung.
-        </p>
-        <h2>5. Online-Reservierungen</h2>
-        <p>
-          Eine Reservierungsanfrage ist erst verbindlich bestätigt, wenn die Seite dies
-          ausdrücklich anzeigt oder das Restaurant die Bestätigung erteilt. Das Restaurant
-          entscheidet über Verfügbarkeit, Stornierung, Verspätung und Bewirtung. Haviko ist
-          technischer Vermittler und nicht Vertragspartner der Bewirtungsleistung. Ein
-          Wartelisteneintrag reserviert noch keinen Tisch; das Restaurant muss die Anfrage
-          ausdrücklich übernehmen.
-        </p>
-        <h2>6. Verfügbarkeit und Änderungen</h2>
-        <p>
-          Wartung, Sicherheitsmaßnahmen, Internet- oder Drittanbieterstörungen können die
-          Verfügbarkeit vorübergehend einschränken. Sicherheitsrelevante und notwendige
-          Aktualisierungen dürfen bereitgestellt werden, ohne Arbeitsdaten bewusst zu verfälschen.
-        </p>
-        <h2>7. Meldung von Fehlern</h2>
-        <p>
-          Sicherheits- oder Funktionsprobleme sind über
-          <span class="placeholder">[SUPPORT-E-MAIL]</span> zu melden. Kritische betriebliche
-          Vorgänge müssen bis zur Klärung mit geeigneten Ersatzabläufen abgesichert werden.
-        </p>
-        <h2>8. Beendigung und Kontolöschung</h2>
-        <p>
-          Nutzer können die Löschung ihres Kontos in den Kontoeinstellungen anstoßen.
-          Restaurantleitungen müssen zuvor verbleibende Leitungsrechte und gesetzliche
-          Aufbewahrungspflichten klären. Einzelheiten ergeben sich aus den AGB und der Datenschutzerklärung.
-        </p>
-        <h2>9. Schlussbestimmungen</h2>
-        <p>
-          Es gilt <span class="placeholder">[ANWENDBARES RECHT]</span>.
-          Unabdingbare gesetzliche Rechte bleiben unberührt. Änderungen werden in geeigneter
-          Form mitgeteilt, soweit eine Mitteilung erforderlich ist.
-        </p>
-      </article>
-
-      <article data-legal-document="agb" hidden>
-        <h1>Allgemeine Geschäftsbedingungen</h1>
-        <p class="legal-meta">Für Verträge über Haviko · Entwurfsstand 26. Juli 2026</p>
-        <div class="draft-warning">
-          Dieser B2B-Entwurf setzt voraus, dass Haviko nur gegenüber Unternehmern angeboten wird.
-          Preis, Laufzeit, Leistungsbeschreibung und Haftung müssen vor Verwendung individuell geprüft werden.
-        </div>
-        <h2>1. Anbieter und Vertragspartner</h2>
-        <p>
-          Anbieter ist <span class="placeholder">[VOLLSTÄNDIGER NAME / FIRMA UND ANSCHRIFT]</span>.
-          Vertragspartner können ausschließlich Unternehmer im Sinne des § 14 BGB sein,
-          sofern nicht ausdrücklich etwas anderes vereinbart wird.
-        </p>
-        <h2>2. Vertragsgegenstand</h2>
-        <p>
-          Haviko stellt cloudgestützte Funktionen für Restaurantorganisation, Tischverwaltung,
-          Bestellungen, Küchenstationen, Reservierungen, Schichten und zugehörige Geräte bereit.
-          Der konkrete Funktionsumfang ergibt sich aus dem gewählten Tarif und der zum
-          Vertragsschluss bereitgestellten Leistungsbeschreibung.
-        </p>
-        <h2>3. Vertragsschluss und Testphase</h2>
-        <p>
-          Ein Vertrag kommt durch Annahme eines Angebots, Abschluss eines Bestellprozesses oder
-          ausdrückliche Freischaltung zustande. Eine Testphase ist nur verbindlich, wenn Dauer,
-          Funktionsumfang und Übergang in einen kostenpflichtigen Tarif klar ausgewiesen sind.
-        </p>
-        <h2>4. Preise und Zahlung</h2>
-        <p>
-          Es gelten die bei Vertragsschluss ausgewiesenen Nettopreise zuzüglich gesetzlicher
-          Umsatzsteuer. Abrechnung, Fälligkeit und Zahlungsweg:
-          <span class="placeholder">[PREISMODELL, ABRECHNUNGSINTERVALL UND ZAHLUNGSBEDINGUNGEN]</span>.
-          In-App-Zahlungen von Restaurantgästen sind derzeit nicht Bestandteil von Haviko.
-        </p>
-        <h2>5. Pflichten des Kunden</h2>
-        <p>
-          Der Kunde hält Stamm-, Team-, Produkt-, Steuer-, Allergen- und Reservierungsdaten
-          aktuell, vergibt Zugriffsrechte nach dem Erforderlichkeitsprinzip, schützt Zugangsdaten,
-          nutzt unterstützte Geräte und sorgt für eine geeignete Internetverbindung sowie
-          betriebliche Ersatzprozesse.
-        </p>
-        <h2>6. Datenschutz und Auftragsverarbeitung</h2>
-        <p>
-          Soweit Haviko personenbezogene Daten im Auftrag verarbeitet, schließen die Parteien
-          vor Beginn der Verarbeitung eine Vereinbarung nach Art. 28 DSGVO. Der Kunde gewährleistet
-          die Rechtmäßigkeit der übermittelten Daten und erfüllt Informationspflichten gegenüber
-          Beschäftigten und Gästen.
-        </p>
-        <h2>7. Verfügbarkeit, Wartung und Support</h2>
-        <p>
-          Vereinbarte Verfügbarkeiten und Supportzeiten ergeben sich aus
-          <span class="placeholder">[LEISTUNGSBESCHREIBUNG / SLA]</span>.
-          Planbare Wartungen werden nach Möglichkeit angekündigt. Nicht geschuldete
-          Drittanbieter-, Internet-, Geräte- und Druckerdienste können Einschränkungen verursachen.
-        </p>
-        <h2>8. Laufzeit und Kündigung</h2>
-        <p>
-          Mindestlaufzeit, Verlängerung und Kündigungsfrist:
-          <span class="placeholder">[LAUFZEIT UND KÜNDIGUNGSFRIST]</span>.
-          Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt bestehen.
-        </p>
-        <h2>9. Datenrückgabe und Löschung</h2>
-        <p>
-          Nach Vertragsende kann der Kunde innerhalb von
-          <span class="placeholder">[EXPORTFRIST]</span> einen bereitgestellten Datenexport
-          abrufen. Anschließend werden Daten nach dem vereinbarten Löschkonzept entfernt,
-          soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
-        </p>
-        <h2>10. Gewährleistung und Haftung</h2>
-        <p>
-          Es gelten die gesetzlichen Vorschriften mit den für wirksam vereinbarten
-          B2B-Beschränkungen. Keine Beschränkung gilt bei Vorsatz, grober Fahrlässigkeit,
-          Verletzung von Leben, Körper oder Gesundheit, arglistigem Verschweigen, übernommener
-          Garantie oder zwingender gesetzlicher Haftung. Für leichte Fahrlässigkeit bei
-          wesentlichen Vertragspflichten ist die Haftung auf den typischerweise vorhersehbaren
-          Schaden begrenzt. Diese Klausel muss vor Verwendung rechtlich geprüft werden.
-        </p>
-        <h2>11. Änderungen</h2>
-        <p>
-          Änderungen von Leistungsumfang, Preisen oder Bedingungen erfolgen nur nach den
-          vertraglich und gesetzlich zulässigen Verfahren. Wesentliche nachteilige Änderungen
-          werden mit angemessener Frist angekündigt.
-        </p>
-        <h2>12. Recht und Gerichtsstand</h2>
-        <p>
-          Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Ausschließlicher
-          Gerichtsstand für Kaufleute:
-          <span class="placeholder">[SITZ / GERICHTSSTAND]</span>, soweit wirksam vereinbar.
-        </p>
-      </article>
-
-      <article data-legal-document="support" hidden>
-        <h1>Haviko Support</h1>
-        <p class="legal-meta">Interner Hilfebereich · Entwurfsstand 26. Juli 2026</p>
-        <div class="draft-warning">
-          Dieser Supportbereich gehört zur geschützten Entwicklungsvorschau. Vor der
-          Veröffentlichung muss eine erreichbare Supportadresse eingetragen und der Bereich
-          ohne Entwicklungs-PIN öffentlich verfügbar gemacht werden.
-        </div>
-
-        <h2>Kontakt</h2>
-        <p>
-          Support-E-Mail: <span class="placeholder">[SUPPORT-E-MAIL]</span><br>
-          Datenschutzanfragen: <span class="placeholder">[DATENSCHUTZ-E-MAIL]</span><br>
-          Vorgesehene Supportzeiten: <span class="placeholder">[SUPPORTZEITEN]</span>
-        </p>
-
-        <h2>Problem vollständig melden</h2>
-        <p>Damit ein Fehler schnell nachvollzogen werden kann, sollte die Meldung Folgendes enthalten:</p>
-        <ul>
-          <li>App-Version und Buildnummer.</li>
-          <li>Gerätemodell und installierte iOS- oder iPadOS-Version.</li>
-          <li>Restaurantkennung, betroffene Rolle und Station, aber niemals Passwörter.</li>
-          <li>Die genauen Schritte bis zum Fehler sowie erwartetes und tatsächliches Verhalten.</li>
-          <li>Zeitpunkt des Fehlers und, sofern möglich, einen Screenshot ohne fremde personenbezogene Daten.</li>
-        </ul>
-
-        <h2>Schnelle Hilfe</h2>
-        <h3>App bleibt beim Start schwarz oder weiß</h3>
-        <p>
-          App vollständig schließen und erneut öffnen, Internetverbindung prüfen und den
-          neuesten TestFlight-Build installieren. Bleibt der Fehler bestehen, Buildnummer,
-          Gerät und Zeitpunkt an den Support senden.
-        </p>
-        <h3>Daten werden nicht gespeichert</h3>
-        <p>
-          Online-Status und Anmeldung prüfen. In Supabase müssen die aktuellen Migrationen
-          ausgeführt und die vorgesehenen RLS-Richtlinien aktiv sein. RLS nicht pauschal
-          deaktivieren. Die Fehlermeldung und betroffene Funktion an den Support übermitteln.
-        </p>
-        <h3>Reservierungslink ist noch nicht bereit</h3>
-        <p>
-          In Haviko die Online-Reservierung aktivieren, die Einstellungen mit dem blauen
-          Haken speichern und warten, bis der Status „Veröffentlicht“ angezeigt wird.
-        </p>
-        <h3>Anmeldung funktioniert nicht</h3>
-        <p>
-          Restaurantkennung, Benutzername und Passwort auf Schreibfehler prüfen. Gerätezugänge
-          verwenden ihre eigene Gerätekennung und ihr Gerätepasswort und sind keine Mitarbeiterkonten.
-        </p>
-        <h3>Bon oder Druckauftrag fehlt</h3>
-        <p>
-          Stationszuweisung, Warteschlange, Druckerstatus und Netzwerk prüfen. Danach einen
-          Testdruck starten oder den fehlgeschlagenen Auftrag gezielt erneut senden.
-        </p>
-
-        <h2>Konto und Datenschutz</h2>
-        <p>
-          Kontolöschung wird in der App unter Einstellungen angefordert. Bei Auskunft,
-          Berichtigung oder Löschung von Reservierungsdaten ist zuerst das jeweilige Restaurant
-          zu kontaktieren. Für eine sichere Zuordnung sollte die Anfrage die Restaurantkennung
-          und eine Rückrufmöglichkeit enthalten.
-        </p>
-
-        <h2>Sicherheitsprobleme</h2>
-        <p>
-          Sicherheitslücken nicht öffentlich veröffentlichen. Bitte vertraulich an
-          <span class="placeholder">[SECURITY-E-MAIL]</span> melden. Niemals Passwörter,
-          Supabase-Service-Role-Schlüssel, vollständige Kundendatensätze oder Zahlungsdaten mitsenden.
+          dich direkt an das Restaurant. Ergänzend gilt die
+          <a href="https://haviko.de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung von Haviko</a>.
         </p>
       </article>
 
@@ -2407,6 +2054,8 @@
         $("fatal").classList.remove("hidden");
         $("fatal").querySelector("h2").textContent = title;
         $("fatal-message").textContent = message;
+        const description = $("restaurant-description");
+        if (description && /werden für dich geladen/.test(description.textContent)) description.textContent = "";
       }
 
       function dateInputValue(date) {
@@ -3209,7 +2858,19 @@
         $("offline-banner").classList.toggle("hidden", navigator.onLine);
       }
 
+      const EXTERNAL_LEGAL_PAGES = {
+        impressum: "https://haviko.de/impressum/",
+        datenschutz: "https://haviko.de/datenschutz/",
+        nutzungsbedingungen: "https://haviko.de/nutzungsbedingungen/",
+        agb: "https://haviko.de/nutzungsbedingungen/",
+        support: "https://support.haviko.de/"
+      };
+
       function openLegal(documentName, updateHash = true) {
+        if (Object.prototype.hasOwnProperty.call(EXTERNAL_LEGAL_PAGES, documentName)) {
+          window.location.assign(EXTERNAL_LEGAL_PAGES[documentName]);
+          return;
+        }
         if (
           DEVELOPMENT_MODE &&
           !previewUnlocked
@@ -3297,6 +2958,7 @@
             p_public_id: publicID
           });
           if (!state.snapshot?.restaurant?.settings?.bookingEnabled) {
+            if (state.snapshot?.restaurant?.name) $("restaurant-name").textContent = state.snapshot.restaurant.name;
             showFatal(
               "Dieses Restaurant nimmt momentan keine Online-Reservierungen an.",
               "Online-Reservierung pausiert"
@@ -3328,9 +2990,9 @@
             error.message.includes("not found");
           showFatal(
             unpublished
-              ? "Dieser Link wurde noch nicht veröffentlicht. Aktiviere die Online-Reservierung in Haviko und speichere sie mit dem Haken."
+              ? "Dieser Reservierungslink ist nicht aktiv. Prüfe den Link oder wende dich direkt an das Restaurant."
               : "Das Restaurant konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
-            unpublished ? "Reservierungslink noch nicht bereit" : "Verbindung fehlgeschlagen"
+            unpublished ? "Reservierungslink nicht verfügbar" : "Verbindung fehlgeschlagen"
           );
         }
       }
