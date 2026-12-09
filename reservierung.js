@@ -83,7 +83,19 @@
     if (requestedLegalDocument) openLegal(requestedLegalDocument, false);
   }
 
+  // Illustrationen (haviko.-Satz), per dynamischem Import von der eigenen Adresse (CSP script-src 'self').
+  const illustrations = import("./illustrations.js?v=1").catch(() => null);
+  function setIllustration(host, name, size = 160) {
+    if (!host) return;
+    illustrations.then((m) => {
+      if (!m) return;
+      host.querySelector(":scope > .hv-illu")?.remove();
+      host.insertAdjacentHTML("afterbegin", m.illustration(name, { size, className: "state-illu" }));
+    });
+  }
+
   function showFatal(message, title = "Reservierung nicht verfügbar") {
+    setIllustration($("fatal"), /^Noch keine/.test(title) ? "empty-reservations" : /nicht gefunden/.test(title) ? "no-results" : "error");
     $("loading").classList.add("hidden");
     form.classList.add("hidden");
     $("stepbar").classList.add("hidden");
@@ -563,6 +575,7 @@
       form.classList.add("hidden");
       $("stepbar").classList.add("hidden");
       $("confirmation").classList.remove("hidden");
+      setIllustration($("confirmation"), result.isWaitlisted ? "empty-reservations" : "success", 150);
       $("confirmation-title").textContent = result.isWaitlisted
         ? "Auf Warteliste eingetragen"
         : result.isConfirmed
